@@ -130,6 +130,8 @@ export function EcoVoiceDrawer({ open, onClose }: EcoVoiceDrawerProps) {
                       src={details.imageSrc}
                       alt={details.imageAlt}
                       label="ecovoice · voice interface"
+                      width={1413}
+                      height={877}
                       aspectClass="aspect-[1413/877]"
                       stageBg="bg-[#F3FAF6]"
                       caption={`${details.imageCaption} — Click to zoom`}

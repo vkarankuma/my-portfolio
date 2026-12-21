@@ -34,6 +34,8 @@ export interface ProjectItem {
   ctaLabel?: string;
   imageSrc: string;
   imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageCaption?: string;
   imageAspectClass?: string;
   imageStageBg?: string;
@@ -125,7 +127,7 @@ export const portfolioData = {
         label: 'AI-Assisted Development',
         subtitle: 'Voice-Based Waste Segregation Assistant',
         description:
-          'EcoVoice is a multilingual, voice-first AI assistant designed to help people identify appropriate waste segregation and disposal methods.',
+          'EcoVoice is a multilingual, voice-first waste segregation assistant designed to help people identify appropriate disposal methods for household, electronic, and hazardous waste.',
         problemHeading: 'Problem',
         problem:
           'People often struggle to identify the correct disposal methods for different types of waste, particularly electronic and hazardous waste.',
@@ -151,13 +153,15 @@ export const portfolioData = {
           'Docker',
         ],
         transparencyNote:
-          'Primarily AI-generated code, with my involvement focused on project setup, configuration, integration, testing, and troubleshooting.',
-        githubUrl: 'https://github.com/vkarankuma/Eco_Voice.git',
+          'Primarily AI-generated code (AI-assisted development), with my involvement focused on project setup, configuration, integration, testing, and troubleshooting.',
+        githubUrl: 'https://github.com/vkarankuma/Eco_Voice',
         demoUrl: 'https://youtu.be/SZ1MVsADla0?si=P2iGoY4Vn8Bumk-X',
         ctaLabel: 'GitHub Repository',
         imageSrc: '/assets/aistudio/image_05de6102.png',
         imageAlt:
           'Actual EcoVoice application screenshot showing the Collection Centres map view across India, language selector (English, Hindi, Telugu), demo facility listings, and bottom navigation bar.',
+        imageWidth: 1501,
+        imageHeight: 886,
         imageCaption: 'Actual EcoVoice application screenshot — Collection Centres view',
         imageAspectClass: 'aspect-[1501/886]',
         imageStageBg: 'bg-[#F3FAF6]',
@@ -195,6 +199,8 @@ export const portfolioData = {
         imageSrc: '/assets/aistudio/image_889494fd.png',
         imageAlt:
           'Conceptual illustration for MediNova depicting an ambulance, emergency hospital response, and AI-assisted patient triage workflow stages.',
+        imageWidth: 1536,
+        imageHeight: 1024,
         imageCaption: 'Conceptual illustration — not an actual application screenshot',
         imageAspectClass: 'aspect-[3/2]',
         imageStageBg: 'bg-[#070E1A]',
@@ -230,7 +236,7 @@ export const portfolioData = {
     label: 'AI-Assisted Development',
     subtitle: 'Voice-Based Waste Segregation Assistant',
     description:
-      'EcoVoice is a multilingual, voice-first AI assistant designed to help people identify appropriate waste segregation and disposal methods.',
+      'EcoVoice is a multilingual, voice-first waste segregation assistant designed to help people identify appropriate disposal methods for household, electronic, and hazardous waste.',
     problemStatement:
       'People often struggle to identify the correct disposal methods for different types of waste, particularly electronic and hazardous waste.',
     keyFeatures: [
@@ -255,10 +261,10 @@ export const portfolioData = {
       'Docker',
     ],
     developmentApproach:
-      'Primarily AI-generated code, with my involvement focused on project setup, configuration, integration, testing, and troubleshooting.',
+      'Primarily AI-generated code (AI-assisted development), with my involvement focused on project setup, configuration, integration, testing, and troubleshooting.',
     stackDisclaimer:
       'Listing these technologies describes the EcoVoice project stack and does not imply independent proficiency in every technology.',
-    githubUrl: 'https://github.com/vkarankuma/Eco_Voice.git',
+    githubUrl: 'https://github.com/vkarankuma/Eco_Voice',
     demoUrl: 'https://youtu.be/SZ1MVsADla0?si=P2iGoY4Vn8Bumk-X',
     imageSrc: '/assets/aistudio/Screenshot_2026-12-20_191223_10de3a27.png',
     imageAlt:

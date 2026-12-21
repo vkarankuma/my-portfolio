@@ -76,8 +76,7 @@ export function Hero() {
           <motion.div
             {...fadeUpVariant(0.36)}
             className="relative mt-5 h-9 w-full overflow-hidden sm:h-10"
-            aria-live="polite"
-            aria-atomic="true"
+            aria-live="off"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
