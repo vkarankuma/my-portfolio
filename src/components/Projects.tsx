@@ -50,6 +50,8 @@ function ProjectVisual({
           src={project.imageSrc}
           alt={project.imageAlt}
           label="ecovoice · collection centres"
+          width={project.imageWidth}
+          height={project.imageHeight}
           aspectClass={aspectClass}
           stageBg={stageBg}
           caption={project.imageCaption}
@@ -81,6 +83,8 @@ function ProjectVisual({
             <img
               src={project.imageSrc}
               alt={project.imageAlt}
+              width={project.imageWidth}
+              height={project.imageHeight}
               loading="lazy"
               decoding="async"
               onError={() => setImgError(true)}
@@ -236,6 +240,7 @@ export function Projects({ onOpenEcoVoice }: ProjectsProps) {
                                     href={project.researchReportUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    aria-label="View MediNova 7-page PDF research report (opens in a new tab)"
                                     className="group/btn inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0891B2] to-[#0E7490] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:from-[#06B6D4] hover:to-[#0891B2] active:scale-[0.98] sm:w-auto"
                                   >
                                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -244,6 +249,7 @@ export function Projects({ onOpenEcoVoice }: ProjectsProps) {
                                   <a
                                     href={project.researchReportUrl}
                                     download={project.researchReportFileName}
+                                    aria-label="Download MediNova 7-page PDF research report"
                                     className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/[0.16] bg-[#0D1220]/85 px-5 py-2.5 text-sm font-medium text-[#F5F7FA] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-[#161F33] active:scale-[0.98] sm:w-auto"
                                   >
                                     <Download className="h-4 w-4" aria-hidden="true" />

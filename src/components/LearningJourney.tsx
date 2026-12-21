@@ -49,8 +49,10 @@ export function LearningJourney() {
                   <img
                     src={imageSrc}
                     alt={imageAlt}
-                    referrerPolicy="no-referrer"
+                    width={1376}
+                    height={768}
                     loading="lazy"
+                    decoding="async"
                     onError={() => setImgError(true)}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
                   />

@@ -5,6 +5,8 @@ interface BrowserMockupProps {
   src: string;
   alt: string;
   label: string;
+  width?: number;
+  height?: number;
   aspectClass?: string;
   stageBg?: string;
   caption?: string;
@@ -17,6 +19,8 @@ export function BrowserMockup({
   src,
   alt,
   label,
+  width,
+  height,
   aspectClass = 'aspect-[1501/886]',
   stageBg = 'bg-[#F3FAF6]',
   caption,
@@ -60,6 +64,8 @@ export function BrowserMockup({
             <img
               src={src}
               alt={alt}
+              width={width}
+              height={height}
               loading="lazy"
               decoding="async"
               onError={() => setImgError(true)}

@@ -1,0 +1,85 @@
+# Robots.txt for Karan Vishwakarma — Developer Portfolio
+# Canonical URL: https://my-portfolio-chi-beryl-ebjo6a6opq.vercel.app/
+#
+# Policy overview:
+# 1. Traditional search engine crawlers are allowed to index public pages.
+# 2. AI search and user-triggered retrieval crawlers are explicitly allowed so
+#    this portfolio can be discovered and cited accurately in search answers.
+# 3. AI model-training crawlers are kept separate and disallowed by default so
+#    training permissions remain distinct from search visibility.
+
+# ---------------------------------------------------------------------------
+# 1. Default rule for legitimate search engines and web crawlers
+# ---------------------------------------------------------------------------
+User-agent: *
+Allow: /
+
+# ---------------------------------------------------------------------------
+# 2. Traditional search engines (explicitly allowed)
+# ---------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# 3. AI search & user-initiated retrieval crawlers (allowed for discovery)
+# ---------------------------------------------------------------------------
+# OpenAI ChatGPT Search index and live user-triggered page fetches
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Perplexity search indexing and user-initiated citations
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Anthropic search indexing and user-initiated page fetches
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# ---------------------------------------------------------------------------
+# 4. AI model-training & bulk dataset crawlers (disallowed separately)
+#    Note: Disallowing Google-Extended does NOT affect Google Search ranking
+#    or AI Overviews; it only opts out of Gemini model training/grounding.
+# ---------------------------------------------------------------------------
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+# ---------------------------------------------------------------------------
+# XML Sitemap
+# ---------------------------------------------------------------------------
+Sitemap: https://my-portfolio-chi-beryl-ebjo6a6opq.vercel.app/sitemap.xml

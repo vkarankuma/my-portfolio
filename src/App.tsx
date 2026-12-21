@@ -16,18 +16,38 @@ import { PageLoader } from './components/PageLoader';
 import { Projects } from './components/Projects';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Skills } from './components/Skills';
-
-type AppRoute = 'home' | 'about';
+import { ROUTE_SEO, getStructuredDataForRoute, type AppRoute } from './data/seo';
 
 function getRouteFromLocation(): AppRoute {
+  if (typeof window === 'undefined') return 'home';
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   return pathname === '/about' ? 'about' : 'home';
 }
 
-export function App() {
-  const [route, setRoute] = useState<AppRoute>(() => getRouteFromLocation());
+function upsertMetaTag(selector: string, attrs: Record<string, string>, content: string) {
+  let tag = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!tag) {
+    tag = document.createElement('meta');
+    for (const [key, val] of Object.entries(attrs)) {
+      tag.setAttribute(key, val);
+    }
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
+interface AppProps {
+  initialRoute?: AppRoute;
+  isPrerendered?: boolean;
+}
+
+export function App({ initialRoute, isPrerendered }: AppProps) {
+  const [route, setRoute] = useState<AppRoute>(() => initialRoute ?? getRouteFromLocation());
   const [pendingSectionId, setPendingSectionId] = useState<string | null>(null);
   const [ecoVoiceOpen, setEcoVoiceOpen] = useState(false);
+  const skipLoader =
+    isPrerendered ??
+    (typeof document !== 'undefined' && document.documentElement.dataset.prerendered === 'true');
 
   useEffect(() => {
     const handlePopState = () => {
@@ -44,10 +64,37 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title =
-      route === 'about'
-        ? 'More About Me — Karan Vishwakarma'
-        : 'Karan Vishwakarma — Developer Portfolio';
+    const seo = ROUTE_SEO[route];
+    document.title = seo.title;
+
+    upsertMetaTag('meta[name="description"]', { name: 'description' }, seo.description);
+    upsertMetaTag('meta[property="og:type"]', { property: 'og:type' }, seo.ogType);
+    upsertMetaTag('meta[property="og:url"]', { property: 'og:url' }, seo.canonicalUrl);
+    upsertMetaTag('meta[property="og:title"]', { property: 'og:title' }, seo.title);
+    upsertMetaTag(
+      'meta[property="og:description"]',
+      { property: 'og:description' },
+      seo.description
+    );
+    upsertMetaTag('meta[name="twitter:title"]', { name: 'twitter:title' }, seo.title);
+    upsertMetaTag(
+      'meta[name="twitter:description"]',
+      { name: 'twitter:description' },
+      seo.description
+    );
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', seo.canonicalUrl);
+
+    const ldScript = document.getElementById('structured-data');
+    if (ldScript) {
+      ldScript.textContent = JSON.stringify(getStructuredDataForRoute(route));
+    }
   }, [route]);
 
   useEffect(() => {
@@ -121,7 +168,7 @@ export function App() {
           Skip to main content
         </a>
 
-        <PageLoader />
+        <PageLoader skip={skipLoader} />
         <ScrollProgressBar />
         <AmbientBackground />
         <CursorSpotlight />

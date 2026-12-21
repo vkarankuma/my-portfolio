@@ -16,8 +16,8 @@ export function Reveal({
 }: RevealProps) {
   const initial =
     variant === 'scale'
-      ? { opacity: 0, y: 18, scale: 0.985 }
-      : { opacity: 0, y: 20 };
+      ? { opacity: 1, y: 14, scale: 0.99 }
+      : { opacity: 1, y: 16 };
 
   const visible =
     variant === 'scale'
