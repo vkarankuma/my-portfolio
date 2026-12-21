@@ -55,7 +55,7 @@ export function Navbar({ currentRoute, onNavigateSection }: NavbarProps) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:h-[72px] sm:px-8 lg:px-10">
         {/* Left: Monogram + Name */}
         <a
-          href="#home"
+          href={currentRoute === 'about' ? '/' : '#home'}
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('#home');

@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
 import { portfolioData } from '../data/portfolio';
 
-export function PageLoader() {
-  const [phase, setPhase] = useState<'visible' | 'fading' | 'done'>('visible');
+interface PageLoaderProps {
+  skip?: boolean;
+}
+
+export function PageLoader({ skip = false }: PageLoaderProps) {
+  const [phase, setPhase] = useState<'visible' | 'fading' | 'done'>(skip ? 'done' : 'visible');
 
   useEffect(() => {
+    if (skip) return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       setPhase('done');

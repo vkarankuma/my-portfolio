@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="KV monogram">
+  <defs>
+    <linearGradient id="kv-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <radialGradient id="kv-glow" cx="25%" cy="20%" r="85%">
+      <stop offset="0%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#080B12" />
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#kv-glow)" stroke="url(#kv-border)" stroke-width="3" />
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    font-family="Outfit, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
+    font-size="26"
+    font-weight="700"
+    letter-spacing="1"
+    fill="#F5F7FA"
+  >KV</text>
+</svg>
