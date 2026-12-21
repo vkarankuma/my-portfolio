@@ -36,10 +36,18 @@ function upsertMetaTag(selector: string, attrs: Record<string, string>, content:
   tag.setAttribute('content', content);
 }
 
-export function App() {
-  const [route, setRoute] = useState<AppRoute>(() => getRouteFromLocation());
+interface AppProps {
+  initialRoute?: AppRoute;
+  isPrerendered?: boolean;
+}
+
+export function App({ initialRoute, isPrerendered }: AppProps) {
+  const [route, setRoute] = useState<AppRoute>(() => initialRoute ?? getRouteFromLocation());
   const [pendingSectionId, setPendingSectionId] = useState<string | null>(null);
   const [ecoVoiceOpen, setEcoVoiceOpen] = useState(false);
+  const skipLoader =
+    isPrerendered ??
+    (typeof document !== 'undefined' && document.documentElement.dataset.prerendered === 'true');
 
   useEffect(() => {
     const handlePopState = () => {
@@ -160,7 +168,7 @@ export function App() {
           Skip to main content
         </a>
 
-        <PageLoader />
+        <PageLoader skip={skipLoader} />
         <ScrollProgressBar />
         <AmbientBackground />
         <CursorSpotlight />

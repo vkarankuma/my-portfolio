@@ -16,6 +16,41 @@ function escapeHtmlAttr(value) {
     .replaceAll('>', '&gt;');
 }
 
+function prioritizeStylesheets(template) {
+  const stylesheetMatches = [...template.matchAll(/<link\s+rel="stylesheet"[^>]*href="([^"]+)"[^>]*\/?>/gi)];
+  if (stylesheetMatches.length === 0) {
+    return template;
+  }
+
+  let html = template;
+  const headEnhancements = [];
+
+  for (const match of stylesheetMatches) {
+    const fullTag = match[0];
+    const href = match[1];
+    const isCrossOrigin = /\bcrossorigin\b/i.test(fullTag);
+    const preloadTag = isCrossOrigin
+      ? `<link rel="preload" as="style" crossorigin href="${href}" />`
+      : `<link rel="preload" as="style" href="${href}" />`;
+
+    html = html.replace(fullTag, '');
+    headEnhancements.push(`    ${preloadTag}`);
+    headEnhancements.push(`    ${fullTag}`);
+  }
+
+  // Insert preloaded stylesheets before the module script so CSS fetches and applies immediately
+  const moduleScriptPattern = /\s*<script\s+type="module"[^>]*><\/script>/i;
+  if (moduleScriptPattern.test(html)) {
+    html = html.replace(moduleScriptPattern, (scriptMatch) => {
+      return `\n${headEnhancements.join('\n')}\n${scriptMatch.trimStart()}`;
+    });
+  } else {
+    html = html.replace('</head>', `${headEnhancements.join('\n')}\n  </head>`);
+  }
+
+  return html;
+}
+
 function applyRouteMeta(template, meta, jsonLd) {
   const title = escapeHtmlAttr(meta.title);
   const desc = escapeHtmlAttr(meta.description);
@@ -23,6 +58,12 @@ function applyRouteMeta(template, meta, jsonLd) {
   const ogType = escapeHtmlAttr(meta.ogType);
 
   let html = template;
+
+  // Mark document as prerendered with exact route so client hydration matches SSR safely
+  html = html.replace(/<html(\s+[^>]*)?>/i, (match, attrs = '') => {
+    if (/data-prerendered=/i.test(attrs)) return match;
+    return `<html${attrs} data-prerendered="true" data-prerendered-route="${meta.route}">`;
+  });
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`);
   html = html.replace(
@@ -75,7 +116,8 @@ async function run() {
     throw new Error(`Missing SSR prerender bundle at ${ssrEntryPath}`);
   }
 
-  const template = fs.readFileSync(templatePath, 'utf-8');
+  const rawTemplate = fs.readFileSync(templatePath, 'utf-8');
+  const template = prioritizeStylesheets(rawTemplate);
   const { renderRoute } = await import(pathToFileURL(ssrEntryPath).href);
 
   const routes = [

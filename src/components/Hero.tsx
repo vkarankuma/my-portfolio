@@ -9,9 +9,9 @@ const HEADLINES = portfolioData.hero.rotatingHeadlines;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const fadeUpVariant = (delay: number) => ({
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 12 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay, ease: EASE },
+  transition: { duration: 0.52, delay, ease: EASE },
 });
 
 export function Hero() {
@@ -164,9 +164,9 @@ export function Hero() {
 
         {/* Right Column: Interactive Animated Minimalist AI Robot */}
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.94 }}
+          initial={{ opacity: 1, y: 12, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.72, delay: 0.3, ease: EASE }}
+          transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
           className="relative flex items-center justify-center pt-4 lg:pt-0"
         >
           <HeroBot />
@@ -175,9 +175,9 @@ export function Hero() {
 
       {/* Subtle Scroll-Down Indicator */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 1, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.72, ease: EASE }}
+        transition={{ duration: 0.48, delay: 0.25, ease: EASE }}
         className="mx-auto mt-10 flex w-full max-w-7xl justify-center lg:mt-6"
       >
         <a
